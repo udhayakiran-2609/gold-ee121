@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: gold-ee121
+
+  labels:
+    backstage.io/kubernetes-id: gold-ee121
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: gold-ee121
+
+  template:
+    metadata:
+      labels:
+        app: gold-ee121
+        backstage.io/kubernetes-id: gold-ee121
+
+    spec:
+      containers:
+        - name: gold-ee121
+
+          image: us-central1-docker.pkg.dev/backstage-prod/apps/gold-ee121:latest
+
+          ports:
+            - containerPort: 3000
